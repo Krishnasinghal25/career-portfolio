@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>5 DAX Patterns Every Financial Analyst Should Know — Krishna Singhal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B0F19;--bg2:#111827;--bg3:#1a2332;--g1:#00C2FF;--g2:#00FFB3;--gold:#FFD700;--text:#E6EDF3;--muted:#6b8ba4;--border:rgba(0,194,255,0.12);--font:'Segoe UI',system-ui,-apple-system,sans-serif}
+[data-theme="light"]{--bg:#f0f4f8;--bg2:#e2e8f0;--bg3:#ffffff;--text:#0f172a;--muted:#475569;--border:rgba(0,194,255,0.18)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.8;transition:background .3s,color .3s}
+a{color:var(--g1);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:rgba(0,194,255,0.25);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--g1);border-radius:99px}
+
+.blog-nav{
+  position:sticky;top:0;z-index:100;
+  padding:16px 6%;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(11,15,25,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+[data-theme="light"] .blog-nav{background:rgba(240,244,248,0.9)}
+.blog-nav-logo{font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--g1),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.blog-nav-back{font-size:0.82rem;font-weight:700;color:var(--g1);display:flex;align-items:center;gap:6px;transition:gap .2s}
+.blog-nav-back:hover{gap:10px;text-decoration:none}
+
+.blog-hero{
+  padding:100px 6% 60px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,215,0,0.04) 0%,transparent 60%);
+}
+.blog-cat{
+  display:inline-block;padding:5px 16px;border-radius:99px;
+  font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);color:var(--gold);
+  margin-bottom:1.5rem;
+}
+.blog-hero h1{
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-2px;
+  line-height:1.1;max-width:800px;margin:0 auto 1.2rem;
+}
+.blog-hero h1 span{color:var(--gold)}
+.blog-meta{font-size:0.85rem;color:var(--muted);display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+
+article{max-width:760px;margin:0 auto;padding:60px 6% 100px}
+article h2{
+  font-size:1.6rem;font-weight:800;letter-spacing:-1px;margin:3rem 0 1rem;
+  color:var(--text);border-left:3px solid var(--gold);padding-left:16px;
+}
+article h3{font-size:1.15rem;font-weight:700;margin:2rem 0 0.8rem;color:var(--gold)}
+article p{color:var(--muted);margin-bottom:1.4rem;font-size:0.95rem}
+article strong{color:var(--text)}
+article ul,article ol{color:var(--muted);margin-bottom:1.4rem;padding-left:1.5rem;font-size:0.95rem}
+article li{margin-bottom:0.5rem}
+
+.callout{
+  padding:20px 24px;border-radius:14px;margin:2rem 0;
+  background:rgba(255,215,0,0.04);border:1px solid rgba(255,215,0,0.15);
+  font-size:0.9rem;color:var(--muted);
+}
+.callout strong{color:var(--gold)}
+
+.code-block{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:20px 24px;margin:1.5rem 0;overflow-x:auto;
+  font-family:'Courier New',monospace;font-size:0.85rem;color:var(--g2);line-height:1.7;
+}
+
+.pattern-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:8px;font-size:0.85rem;font-weight:900;
+  background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.25);color:var(--gold);
+  margin-right:10px;
+}
+
+.blog-tags{display:flex;gap:8px;flex-wrap:wrap;margin:3rem 0}
+.blog-tag{
+  padding:5px 14px;border-radius:7px;font-size:0.75rem;font-weight:700;
+  background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.15);color:var(--gold);
+}
+
+.blog-footer{
+  text-align:center;padding:40px 6%;
+  border-top:1px solid var(--border);font-size:0.78rem;color:var(--muted);
+}
+
+.use-case{
+  padding:16px 20px;border-radius:12px;margin:1rem 0;
+  background:rgba(0,194,255,0.03);border:1px solid var(--border);
+}
+.use-case-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--g1);font-weight:700;margin-bottom:6px}
+
+@media(max-width:640px){
+  .blog-hero{padding:80px 5% 40px}
+  article{padding:40px 5% 60px}
+}
+</style>
+</head>
+<body>
+
+<div class="blog-nav">
+  <a href="../portfolio.html" class="blog-nav-logo">KS</a>
+  <a href="../portfolio.html#blog" class="blog-nav-back">&larr; Back to Portfolio</a>
+</div>
+
+<div class="blog-hero">
+  <div class="blog-cat">Power BI</div>
+  <h1>5 DAX Patterns Every <span>Financial Analyst</span> Should Know</h1>
+  <div class="blog-meta">
+    <span>By Krishna Singhal</span>
+    <span>10 min read</span>
+    <span>March 2026</span>
+  </div>
+</div>
+
+<article>
+
+<p>DAX (Data Analysis Expressions) is the formula language that powers Power BI. While basic SUM and AVERAGE functions can get you started, mastering <strong>advanced DAX patterns</strong> is what separates a dashboard that shows numbers from one that drives financial decisions.</p>
+
+<p>After building dashboards with 20+ DAX measures for real-world projects, here are the 5 patterns I use most frequently in financial analysis.</p>
+
+<h2><span class="pattern-num">1</span> Year-over-Year (YoY) Growth</h2>
+
+<p>This is the single most requested metric in any financial dashboard. Stakeholders want to know: <strong>"How are we doing compared to last year?"</strong></p>
+
+<div class="code-block">
+Revenue YoY % = <br>
+VAR CurrentRevenue = [Total Revenue]<br>
+VAR PriorYearRevenue = <br>
+&nbsp;&nbsp;&nbsp;&nbsp;CALCULATE(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Total Revenue],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAMEPERIODLASTYEAR('Date'[Date])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;)<br>
+RETURN<br>
+&nbsp;&nbsp;&nbsp;&nbsp;IF(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NOT ISBLANK(PriorYearRevenue),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DIVIDE(CurrentRevenue - PriorYearRevenue, PriorYearRevenue),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BLANK()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;)
+</div>
+
+<div class="callout">
+  <strong>Key insight:</strong> Always wrap DIVIDE() instead of using the "/" operator. DIVIDE() handles division-by-zero gracefully and returns BLANK() instead of an error — critical when prior year data doesn't exist.
+</div>
+
+<p><strong>Why this matters:</strong> SAMEPERIODLASTYEAR is a time intelligence function that automatically shifts the date context back by exactly one year. It respects your date table relationships, so it works correctly with any slicer combination (quarter, month, week).</p>
+
+<div class="use-case">
+  <div class="use-case-label">Real-world use</div>
+  <p style="margin:0">In my Uttarakhand Employment Dashboard, I used this pattern to show how district-level employment rates changed year-over-year, enabling policy makers to identify districts with declining workforce participation.</p>
+</div>
+
+<h2><span class="pattern-num">2</span> Running Total (Cumulative Sum)</h2>
+
+<p>Running totals are essential for tracking cumulative revenue, expenses, or any metric that needs to accumulate over time.</p>
+
+<div class="code-block">
+Cumulative Revenue = <br>
+CALCULATE(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Total Revenue],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FILTER(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ALL('Date'),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'Date'[Date] &lt;= MAX('Date'[Date])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;)<br>
+)
+</div>
+
+<p><strong>How it works:</strong></p>
+<ol>
+  <li><strong>ALL('Date')</strong> removes any existing date filters, giving access to all dates in the table.</li>
+  <li>The <strong>FILTER</strong> then re-applies a filter: only keep dates up to the current context's maximum date.</li>
+  <li>The result: revenue accumulates from the start of your data up to whatever date the user is viewing.</li>
+</ol>
+
+<p>Pair this with a line chart and you get the classic "revenue curve" that executives love — smooth, always going up (hopefully), and immediately shows if you're on track for your annual target.</p>
+
+<h2><span class="pattern-num">3</span> Dynamic Segmentation</h2>
+
+<p>This pattern lets users create segments on the fly without modifying the data model. For example: <strong>"Show me customers who spent more than X amount"</strong> where X is controlled by a slicer.</p>
+
+<div class="code-block">
+-- Step 1: Create a "What-If" parameter table<br>
+Threshold = GENERATESERIES(1000, 100000, 5000)<br><br>
+-- Step 2: Create the segmentation measure<br>
+High Value Customers = <br>
+VAR SelectedThreshold = SELECTEDVALUE(Threshold[Threshold])<br>
+RETURN<br>
+&nbsp;&nbsp;&nbsp;&nbsp;COUNTROWS(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FILTER(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Customers,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Total Spend] >= SelectedThreshold<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;)
+</div>
+
+<div class="callout">
+  <strong>Power move:</strong> Combine this with conditional formatting. If the high-value customer count drops below a threshold, the card turns red. Now your dashboard doesn't just show data — it raises alerts.
+</div>
+
+<h2><span class="pattern-num">4</span> Profit Margin with Conditional Logic</h2>
+
+<p>Real financial data is messy. You need DAX measures that handle edge cases: negative margins, missing cost data, partial periods.</p>
+
+<div class="code-block">
+Profit Margin % = <br>
+VAR Revenue = [Total Revenue]<br>
+VAR Cost = [Total Cost]<br>
+VAR Profit = Revenue - Cost<br>
+RETURN<br>
+&nbsp;&nbsp;&nbsp;&nbsp;SWITCH(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TRUE(),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ISBLANK(Revenue), BLANK(),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Revenue = 0, BLANK(),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Profit &lt; 0, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FORMAT(DIVIDE(Profit, Revenue), "0.0%"),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DIVIDE(Profit, Revenue)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;)
+</div>
+
+<p><strong>Why SWITCH(TRUE()) instead of nested IF:</strong></p>
+<ul>
+  <li>It reads top-to-bottom like a checklist — much easier to debug</li>
+  <li>Each condition is evaluated in order; the first TRUE wins</li>
+  <li>Adding new conditions later is trivial (just add another line)</li>
+</ul>
+
+<h2><span class="pattern-num">5</span> Moving Average (Trend Smoothing)</h2>
+
+<p>Raw daily or weekly data is noisy. A <strong>30-day moving average</strong> smooths out volatility and reveals the true trend — essential for financial KPIs.</p>
+
+<div class="code-block">
+30-Day Moving Avg Revenue = <br>
+AVERAGEX(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATESINPERIOD(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'Date'[Date],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MAX('Date'[Date]),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-30,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DAY<br>
+&nbsp;&nbsp;&nbsp;&nbsp;),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Daily Revenue]<br>
+)
+</div>
+
+<p><strong>How it works:</strong> DATESINPERIOD generates a table of dates spanning 30 days back from the current context. AVERAGEX then iterates over each of those dates and computes the average of [Daily Revenue].</p>
+
+<p>This is incredibly powerful when overlaid on a line chart alongside the raw daily values. The moving average line shows the trend; the daily values show the volatility around it.</p>
+
+<div class="callout">
+  <strong>Variations:</strong> Replace -30/DAY with -12/MONTH for a 12-month rolling average (ideal for annual reports), or -4/QUARTER for quarterly smoothing. You can also use AVERAGEX with LASTDATE instead of MAX for slightly different behavior at period boundaries.
+</div>
+
+<h2>Putting It All Together</h2>
+
+<p>These 5 patterns — <strong>YoY Growth, Running Total, Dynamic Segmentation, Conditional Margins, and Moving Averages</strong> — form the backbone of every financial dashboard I build. Master these, and you can handle 80% of what stakeholders will ever ask for.</p>
+
+<p>The remaining 20% usually involves combinations of these patterns or more specialized calculations like cohort analysis, allocation ratios, and budget variance. But those all build on the same core principles: <strong>context modification with CALCULATE, time intelligence, and iterators like AVERAGEX and SUMX.</strong></p>
+
+<p>The best way to learn? Pick a financial dataset, build a dashboard, and force yourself to answer 10 business questions using only DAX. You'll internalize these patterns faster than any tutorial.</p>
+
+<div class="blog-tags">
+  <span class="blog-tag">Power BI</span>
+  <span class="blog-tag">DAX</span>
+  <span class="blog-tag">Financial Analysis</span>
+  <span class="blog-tag">Dashboards</span>
+  <span class="blog-tag">Data Modeling</span>
+  <span class="blog-tag">KPIs</span>
+</div>
+
+</article>
+
+<div class="blog-footer">
+  Written by Krishna Singhal &middot; Data Science &amp; Finance &middot; 2026
+</div>
+
+</body>
+</html>

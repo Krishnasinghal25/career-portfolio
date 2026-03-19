@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Understanding Loan Risk with Data Science — Krishna Singhal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B0F19;--bg2:#111827;--bg3:#1a2332;--g1:#00C2FF;--g2:#00FFB3;--gold:#FFD700;--blue:#38bdf8;--text:#E6EDF3;--muted:#6b8ba4;--border:rgba(0,194,255,0.12);--font:'Segoe UI',system-ui,-apple-system,sans-serif}
+[data-theme="light"]{--bg:#f0f4f8;--bg2:#e2e8f0;--bg3:#ffffff;--text:#0f172a;--muted:#475569;--border:rgba(0,194,255,0.18)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.8;transition:background .3s,color .3s}
+a{color:var(--g1);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:rgba(0,194,255,0.25);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--g1);border-radius:99px}
+
+.blog-nav{
+  position:sticky;top:0;z-index:100;
+  padding:16px 6%;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(11,15,25,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+[data-theme="light"] .blog-nav{background:rgba(240,244,248,0.9)}
+.blog-nav-logo{font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--g1),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.blog-nav-back{font-size:0.82rem;font-weight:700;color:var(--g1);display:flex;align-items:center;gap:6px;transition:gap .2s}
+.blog-nav-back:hover{gap:10px;text-decoration:none}
+
+.blog-hero{
+  padding:100px 6% 60px;text-align:center;
+  background:linear-gradient(180deg,rgba(0,255,179,0.04) 0%,transparent 60%);
+}
+.blog-cat{
+  display:inline-block;padding:5px 16px;border-radius:99px;
+  font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  background:rgba(0,255,179,0.08);border:1px solid rgba(0,255,179,0.2);color:var(--g2);
+  margin-bottom:1.5rem;
+}
+.blog-hero h1{
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-2px;
+  line-height:1.1;max-width:800px;margin:0 auto 1.2rem;
+}
+.blog-hero h1 span{color:var(--g2)}
+.blog-meta{font-size:0.85rem;color:var(--muted);display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+
+article{max-width:760px;margin:0 auto;padding:60px 6% 100px}
+article h2{
+  font-size:1.6rem;font-weight:800;letter-spacing:-1px;margin:3rem 0 1rem;
+  color:var(--text);border-left:3px solid var(--g2);padding-left:16px;
+}
+article h3{font-size:1.15rem;font-weight:700;margin:2rem 0 0.8rem;color:var(--g2)}
+article p{color:var(--muted);margin-bottom:1.4rem;font-size:0.95rem}
+article strong{color:var(--text)}
+article ul,article ol{color:var(--muted);margin-bottom:1.4rem;padding-left:1.5rem;font-size:0.95rem}
+article li{margin-bottom:0.5rem}
+
+.callout{
+  padding:20px 24px;border-radius:14px;margin:2rem 0;
+  background:rgba(0,255,179,0.04);border:1px solid rgba(0,255,179,0.15);
+  font-size:0.9rem;color:var(--muted);
+}
+.callout strong{color:var(--g2)}
+
+.code-block{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:20px 24px;margin:1.5rem 0;overflow-x:auto;
+  font-family:'Courier New',monospace;font-size:0.85rem;color:var(--g2);line-height:1.7;
+}
+
+.blog-tags{display:flex;gap:8px;flex-wrap:wrap;margin:3rem 0}
+.blog-tag{
+  padding:5px 14px;border-radius:7px;font-size:0.75rem;font-weight:700;
+  background:rgba(0,255,179,0.06);border:1px solid rgba(0,255,179,0.15);color:var(--g2);
+}
+
+.blog-footer{
+  text-align:center;padding:40px 6%;
+  border-top:1px solid var(--border);font-size:0.78rem;color:var(--muted);
+}
+
+.pipeline-step{
+  display:flex;gap:16px;align-items:flex-start;margin:1.2rem 0;
+  padding:16px 20px;border-radius:12px;
+  background:rgba(0,255,179,0.02);border:1px solid var(--border);
+}
+.pipeline-num{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:rgba(0,255,179,0.08);border:1px solid rgba(0,255,179,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;font-weight:900;color:var(--g2);
+}
+.pipeline-text{flex:1}
+.pipeline-text strong{display:block;margin-bottom:4px;font-size:0.92rem}
+.pipeline-text span{font-size:0.85rem;color:var(--muted)}
+
+.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.88rem}
+.comparison-table th{
+  text-align:left;padding:12px 16px;background:rgba(0,255,179,0.06);
+  border:1px solid var(--border);color:var(--g2);font-weight:700;font-size:0.78rem;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.comparison-table td{padding:12px 16px;border:1px solid var(--border);color:var(--muted)}
+.comparison-table tr:hover td{background:rgba(0,255,179,0.02)}
+
+@media(max-width:640px){
+  .blog-hero{padding:80px 5% 40px}
+  article{padding:40px 5% 60px}
+  .pipeline-step{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="blog-nav">
+  <a href="../portfolio.html" class="blog-nav-logo">KS</a>
+  <a href="../portfolio.html#blog" class="blog-nav-back">&larr; Back to Portfolio</a>
+</div>
+
+<div class="blog-hero">
+  <div class="blog-cat">Data Science</div>
+  <h1>Understanding <span>Loan Risk</span> with Data Science</h1>
+  <div class="blog-meta">
+    <span>By Krishna Singhal</span>
+    <span>12 min read</span>
+    <span>March 2026</span>
+  </div>
+</div>
+
+<article>
+
+<p>Every time a bank approves a loan, it's making a bet: <strong>"Will this person pay us back?"</strong> Get it right, and the bank earns interest income. Get it wrong, and the loan defaults — the bank loses the principal, legal costs pile up, and the borrower's credit score tanks. It's a lose-lose.</p>
+
+<p>Traditionally, loan officers made these decisions using simple scorecards and gut instinct. Today, data science allows us to build <strong>credit risk models</strong> that analyze hundreds of borrower attributes simultaneously, producing probability scores that are far more accurate than human judgment alone.</p>
+
+<h2>The Business Problem</h2>
+
+<p>Let's frame this precisely. We want to build a <strong>binary classification model</strong> that predicts:</p>
+
+<ul>
+  <li><strong>Class 0:</strong> The borrower will repay the loan (non-default)</li>
+  <li><strong>Class 1:</strong> The borrower will default on the loan</li>
+</ul>
+
+<p>The stakes are asymmetric. Approving a loan that defaults (false negative) costs the bank thousands. Rejecting a good borrower (false positive) only costs the bank a small amount of potential interest. This asymmetry is critical — it affects how we choose our evaluation metrics and decision thresholds.</p>
+
+<h2>The Data: What Banks Look At</h2>
+
+<p>A typical loan application dataset contains features across these categories:</p>
+
+<h3>Borrower Demographics</h3>
+<ul>
+  <li>Age, employment status, years at current job</li>
+  <li>Annual income, monthly debt obligations</li>
+  <li>Home ownership status (own, rent, mortgage)</li>
+</ul>
+
+<h3>Credit History</h3>
+<ul>
+  <li>Credit score (FICO/CIBIL)</li>
+  <li>Number of open credit lines</li>
+  <li>Total revolving credit utilization</li>
+  <li>Number of past delinquencies (30/60/90 days late)</li>
+  <li>Length of credit history</li>
+</ul>
+
+<h3>Loan Characteristics</h3>
+<ul>
+  <li>Loan amount, interest rate, term (36/60 months)</li>
+  <li>Loan purpose (debt consolidation, home improvement, etc.)</li>
+  <li>Debt-to-income ratio (DTI)</li>
+</ul>
+
+<div class="callout">
+  <strong>Key metric — DTI Ratio:</strong> Debt-to-Income is calculated as (Monthly Debt Payments / Monthly Gross Income) &times; 100. A DTI above 40% is generally considered high risk. This single feature is often the most predictive variable in loan default models.
+</div>
+
+<h2>The ML Pipeline: Step by Step</h2>
+
+<div class="pipeline-step">
+  <div class="pipeline-num">1</div>
+  <div class="pipeline-text">
+    <strong>Data Cleaning</strong>
+    <span>Handle missing values (median imputation for numerical, mode for categorical), remove duplicates, fix data types. Expect 5-15% of real loan data to have missing fields.</span>
+  </div>
+</div>
+
+<div class="pipeline-step">
+  <div class="pipeline-num">2</div>
+  <div class="pipeline-text">
+    <strong>Exploratory Data Analysis</strong>
+    <span>Visualize default rates across income brackets, credit scores, and DTI ranges. Look for non-linear relationships — default rates often spike sharply above certain thresholds rather than increasing gradually.</span>
+  </div>
+</div>
+
+<div class="pipeline-step">
+  <div class="pipeline-num">3</div>
+  <div class="pipeline-text">
+    <strong>Feature Engineering</strong>
+    <span>Create new features: income-to-loan ratio, credit utilization bins, interaction terms (e.g., high DTI + short credit history). Encode categorical variables using one-hot or target encoding.</span>
+  </div>
+</div>
+
+<div class="pipeline-step">
+  <div class="pipeline-num">4</div>
+  <div class="pipeline-text">
+    <strong>Handling Class Imbalance</strong>
+    <span>Loan datasets are heavily imbalanced (typically 85-95% non-default). Apply SMOTE (Synthetic Minority Oversampling) or adjust class weights. Without this step, your model will just predict "non-default" for everything and claim 90% accuracy.</span>
+  </div>
+</div>
+
+<div class="pipeline-step">
+  <div class="pipeline-num">5</div>
+  <div class="pipeline-text">
+    <strong>Model Training</strong>
+    <span>Train multiple models: Logistic Regression (baseline), Random Forest, XGBoost, LightGBM. Use stratified K-fold cross-validation to ensure each fold has the same default ratio.</span>
+  </div>
+</div>
+
+<div class="pipeline-step">
+  <div class="pipeline-num">6</div>
+  <div class="pipeline-text">
+    <strong>Evaluation &amp; Threshold Tuning</strong>
+    <span>Use AUC-ROC (not accuracy!) as the primary metric. Tune the decision threshold using precision-recall curves based on business requirements.</span>
+  </div>
+</div>
+
+<h2>Why Accuracy is the Wrong Metric</h2>
+
+<p>This is the most common mistake in credit risk modeling. Consider a dataset where only 8% of loans default:</p>
+
+<div class="code-block">
+Dumb Model: Always predict "non-default"<br>
+Accuracy: 92% &#10004; (looks great!)<br>
+Defaults caught: 0% &#10008; (completely useless)<br><br>
+Smart Model: XGBoost with threshold tuning<br>
+Accuracy: 84% (looks worse)<br>
+Defaults caught: 78% &#10004; (saves the bank millions)
+</div>
+
+<p>The right metrics for credit risk are:</p>
+
+<table class="comparison-table">
+  <tr>
+    <th>Metric</th>
+    <th>What it measures</th>
+    <th>Why it matters</th>
+  </tr>
+  <tr>
+    <td><strong>AUC-ROC</strong></td>
+    <td>Model's ability to distinguish defaulters from non-defaulters across all thresholds</td>
+    <td>Single number summarizing overall model quality (0.85+ is good)</td>
+  </tr>
+  <tr>
+    <td><strong>Recall (Sensitivity)</strong></td>
+    <td>% of actual defaults correctly identified</td>
+    <td>Missing a default is expensive — high recall is critical</td>
+  </tr>
+  <tr>
+    <td><strong>Precision</strong></td>
+    <td>% of predicted defaults that actually defaulted</td>
+    <td>Rejecting too many good borrowers hurts business growth</td>
+  </tr>
+  <tr>
+    <td><strong>F1-Score</strong></td>
+    <td>Harmonic mean of precision and recall</td>
+    <td>Balances the trade-off when you can't optimize both</td>
+  </tr>
+  <tr>
+    <td><strong>KS Statistic</strong></td>
+    <td>Maximum separation between cumulative distributions of defaults and non-defaults</td>
+    <td>Industry-standard metric used by banks (0.4+ is strong)</td>
+  </tr>
+</table>
+
+<h2>Feature Importance: What Predicts Default?</h2>
+
+<p>After training an XGBoost model on typical loan data, here are the features ranked by importance:</p>
+
+<ol>
+  <li><strong>Credit Score</strong> — Single most predictive feature. Borrowers below 650 have 3-5x higher default rates.</li>
+  <li><strong>Debt-to-Income Ratio</strong> — DTI above 40% is a strong default signal.</li>
+  <li><strong>Revolving Credit Utilization</strong> — Using &gt;80% of available credit indicates financial stress.</li>
+  <li><strong>Number of Past Delinquencies</strong> — Past behavior is the best predictor of future behavior.</li>
+  <li><strong>Loan Amount / Annual Income Ratio</strong> — Loans exceeding 30% of annual income are risky.</li>
+  <li><strong>Length of Credit History</strong> — Shorter histories have less data, more uncertainty.</li>
+  <li><strong>Employment Length</strong> — Job stability correlates with repayment ability.</li>
+  <li><strong>Number of Credit Inquiries</strong> — Multiple recent inquiries suggest desperate borrowing.</li>
+</ol>
+
+<div class="callout">
+  <strong>Insight:</strong> The top 3 features alone account for ~60% of the model's predictive power. This aligns with traditional banking wisdom but with a crucial difference: the ML model captures non-linear interactions between these features that simple scorecards miss.
+</div>
+
+<h2>From Model to Business Decision</h2>
+
+<p>A trained model outputs a <strong>probability</strong> (e.g., 0.23 = 23% chance of default). The bank must then decide: at what probability threshold do we reject the loan?</p>
+
+<ul>
+  <li><strong>Threshold = 0.50 (default)</strong>: Conservative. Catches more defaults but rejects many good borrowers. Good for high-risk loan products.</li>
+  <li><strong>Threshold = 0.30</strong>: Balanced. Typical choice for personal loans.</li>
+  <li><strong>Threshold = 0.15</strong>: Aggressive. Approves more loans, accepts more risk. Used for small-ticket, high-volume products.</li>
+</ul>
+
+<p>The optimal threshold depends on the <strong>cost ratio</strong>: how much a default costs vs. how much a rejected good loan costs in lost interest. Banks typically run simulations across different thresholds and choose the one that maximizes expected profit.</p>
+
+<h2>Practical Code Outline</h2>
+
+<div class="code-block">
+import pandas as pd<br>
+from sklearn.model_selection import StratifiedKFold<br>
+from sklearn.metrics import roc_auc_score, classification_report<br>
+from xgboost import XGBClassifier<br>
+from imblearn.over_sampling import SMOTE<br><br>
+
+# Load and prepare data<br>
+df = pd.read_csv('loan_data.csv')<br>
+X = df.drop('default', axis=1)<br>
+y = df['default']<br><br>
+
+# Handle class imbalance<br>
+smote = SMOTE(random_state=42)<br>
+X_res, y_res = smote.fit_resample(X, y)<br><br>
+
+# Train with cross-validation<br>
+model = XGBClassifier(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n_estimators=300,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_depth=6,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;learning_rate=0.05,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;scale_pos_weight=len(y[y==0])/len(y[y==1])<br>
+)<br><br>
+
+cv = StratifiedKFold(n_splits=5, shuffle=True)<br>
+for train_idx, val_idx in cv.split(X_res, y_res):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;model.fit(X_res.iloc[train_idx], y_res.iloc[train_idx])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;preds = model.predict_proba(X_res.iloc[val_idx])[:,1]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;auc = roc_auc_score(y_res.iloc[val_idx], preds)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print(f'Fold AUC: {auc:.4f}')
+</div>
+
+<h2>Ethical Considerations</h2>
+
+<p>Credit risk models must be built responsibly:</p>
+
+<ul>
+  <li><strong>Fairness:</strong> Models can inadvertently discriminate by race, gender, or geography if those features (or proxies like zip code) are included. Always test for disparate impact across protected groups.</li>
+  <li><strong>Explainability:</strong> Regulators require that banks can explain <em>why</em> a loan was rejected. Black-box models need SHAP values or LIME explanations attached to each decision.</li>
+  <li><strong>Data Privacy:</strong> Borrower data is sensitive. Models should be trained on anonymized datasets and stored securely.</li>
+</ul>
+
+<h2>Key Takeaways</h2>
+
+<p>Building a loan risk model is one of the most rewarding data science projects because it sits at the intersection of <strong>statistics, business strategy, and real-world impact</strong>. A well-built model doesn't just predict defaults — it helps banks serve more customers responsibly, price risk accurately, and allocate capital efficiently.</p>
+
+<p>If you're getting started, I recommend the <strong>Lending Club dataset</strong> on Kaggle — it has 2M+ loan records with rich feature sets and is the industry standard for credit risk modeling practice.</p>
+
+<div class="blog-tags">
+  <span class="blog-tag">Data Science</span>
+  <span class="blog-tag">Credit Risk</span>
+  <span class="blog-tag">XGBoost</span>
+  <span class="blog-tag">Python</span>
+  <span class="blog-tag">SMOTE</span>
+  <span class="blog-tag">Finance</span>
+  <span class="blog-tag">Classification</span>
+</div>
+
+</article>
+
+<div class="blog-footer">
+  Written by Krishna Singhal &middot; Data Science &amp; Finance &middot; 2026
+</div>
+
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>How ML is Changing Stock Market Predictions — Krishna Singhal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B0F19;--bg2:#111827;--bg3:#1a2332;--g1:#00C2FF;--g2:#00FFB3;--gold:#FFD700;--text:#E6EDF3;--muted:#6b8ba4;--border:rgba(0,194,255,0.12);--font:'Segoe UI',system-ui,-apple-system,sans-serif}
+[data-theme="light"]{--bg:#f0f4f8;--bg2:#e2e8f0;--bg3:#ffffff;--text:#0f172a;--muted:#475569;--border:rgba(0,194,255,0.18)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.8;transition:background .3s,color .3s}
+a{color:var(--g1);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:rgba(0,194,255,0.25);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--g1);border-radius:99px}
+
+.blog-nav{
+  position:sticky;top:0;z-index:100;
+  padding:16px 6%;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(11,15,25,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+[data-theme="light"] .blog-nav{background:rgba(240,244,248,0.9)}
+.blog-nav-logo{font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--g1),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.blog-nav-back{font-size:0.82rem;font-weight:700;color:var(--g1);display:flex;align-items:center;gap:6px;transition:gap .2s}
+.blog-nav-back:hover{gap:10px;text-decoration:none}
+
+.blog-hero{
+  padding:100px 6% 60px;text-align:center;
+  background:linear-gradient(180deg,rgba(0,194,255,0.04) 0%,transparent 60%);
+}
+.blog-cat{
+  display:inline-block;padding:5px 16px;border-radius:99px;
+  font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  background:rgba(0,194,255,0.08);border:1px solid var(--border);color:var(--g1);
+  margin-bottom:1.5rem;
+}
+.blog-hero h1{
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-2px;
+  line-height:1.1;max-width:800px;margin:0 auto 1.2rem;
+}
+.blog-hero h1 span{color:var(--g1)}
+.blog-meta{font-size:0.85rem;color:var(--muted);display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+
+article{max-width:760px;margin:0 auto;padding:60px 6% 100px}
+article h2{
+  font-size:1.6rem;font-weight:800;letter-spacing:-1px;margin:3rem 0 1rem;
+  color:var(--text);border-left:3px solid var(--g1);padding-left:16px;
+}
+article h3{font-size:1.15rem;font-weight:700;margin:2rem 0 0.8rem;color:var(--g1)}
+article p{color:var(--muted);margin-bottom:1.4rem;font-size:0.95rem}
+article strong{color:var(--text)}
+article ul,article ol{color:var(--muted);margin-bottom:1.4rem;padding-left:1.5rem;font-size:0.95rem}
+article li{margin-bottom:0.5rem}
+
+.callout{
+  padding:20px 24px;border-radius:14px;margin:2rem 0;
+  background:rgba(0,194,255,0.04);border:1px solid var(--border);
+  font-size:0.9rem;color:var(--muted);
+}
+.callout strong{color:var(--g1)}
+
+.code-block{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:20px 24px;margin:1.5rem 0;overflow-x:auto;
+  font-family:'Courier New',monospace;font-size:0.85rem;color:var(--g2);line-height:1.7;
+}
+
+.blog-tags{display:flex;gap:8px;flex-wrap:wrap;margin:3rem 0}
+.blog-tag{
+  padding:5px 14px;border-radius:7px;font-size:0.75rem;font-weight:700;
+  background:rgba(0,194,255,0.06);border:1px solid var(--border);color:var(--g1);
+}
+
+.blog-footer{
+  text-align:center;padding:40px 6%;
+  border-top:1px solid var(--border);font-size:0.78rem;color:var(--muted);
+}
+
+.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.88rem}
+.comparison-table th{
+  text-align:left;padding:12px 16px;background:rgba(0,194,255,0.06);
+  border:1px solid var(--border);color:var(--g1);font-weight:700;font-size:0.78rem;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.comparison-table td{padding:12px 16px;border:1px solid var(--border);color:var(--muted)}
+.comparison-table tr:hover td{background:rgba(0,194,255,0.02)}
+
+@media(max-width:640px){
+  .blog-hero{padding:80px 5% 40px}
+  article{padding:40px 5% 60px}
+}
+</style>
+</head>
+<body>
+
+<div class="blog-nav">
+  <a href="../portfolio.html" class="blog-nav-logo">KS</a>
+  <a href="../portfolio.html#blog" class="blog-nav-back">&larr; Back to Portfolio</a>
+</div>
+
+<div class="blog-hero">
+  <div class="blog-cat">Machine Learning</div>
+  <h1>How ML is Changing <span>Stock Market</span> Predictions</h1>
+  <div class="blog-meta">
+    <span>By Krishna Singhal</span>
+    <span>8 min read</span>
+    <span>March 2026</span>
+  </div>
+</div>
+
+<article>
+
+<p>For decades, investors relied on two pillars: <strong>fundamental analysis</strong> (studying a company's financials) and <strong>technical analysis</strong> (studying price charts and patterns). Both approaches depend heavily on human interpretation, which introduces bias, emotion, and limited pattern recognition. Machine learning is fundamentally reshaping this landscape.</p>
+
+<h2>The Problem with Traditional Approaches</h2>
+
+<p>Traditional stock prediction methods have inherent limitations that make them unreliable for short-term forecasting:</p>
+
+<ul>
+  <li><strong>Moving Averages</strong> are lagging indicators — they tell you where the price <em>was</em>, not where it's going.</li>
+  <li><strong>RSI and MACD</strong> generate frequent false signals in sideways markets.</li>
+  <li><strong>Human analysts</strong> can track maybe 10–20 features simultaneously. Markets produce thousands of signals every second.</li>
+</ul>
+
+<p>This is where machine learning excels — processing vast amounts of multi-dimensional data and finding patterns invisible to human traders.</p>
+
+<h2>Key ML Models Used in Stock Prediction</h2>
+
+<h3>1. LSTM (Long Short-Term Memory) Networks</h3>
+
+<p>LSTMs are a type of Recurrent Neural Network (RNN) specifically designed to learn <strong>long-term dependencies</strong> in sequential data. Stock prices are inherently sequential — today's price depends on yesterday's, last week's, and last month's trends.</p>
+
+<div class="callout">
+  <strong>Why LSTMs work for stocks:</strong> Unlike standard RNNs that suffer from the vanishing gradient problem, LSTMs use a gating mechanism (forget gate, input gate, output gate) to selectively remember or discard information across long time sequences.
+</div>
+
+<p>A typical LSTM pipeline for stock prediction:</p>
+
+<div class="code-block">
+1. Collect historical OHLCV data (Open, High, Low, Close, Volume)<br>
+2. Engineer features: moving averages, RSI, Bollinger Bands<br>
+3. Normalize data using MinMaxScaler (0-1 range)<br>
+4. Create sliding windows (e.g., use 60 days to predict day 61)<br>
+5. Train LSTM with 2-3 layers, dropout for regularization<br>
+6. Evaluate on unseen test data using RMSE and directional accuracy
+</div>
+
+<p>In practice, well-tuned LSTM models can achieve <strong>85–92% directional accuracy</strong> (predicting whether the price goes up or down) on short-term windows of 1–5 days.</p>
+
+<h3>2. Random Forest &amp; XGBoost (Ensemble Methods)</h3>
+
+<p>While LSTMs capture temporal patterns, ensemble tree methods like <strong>Random Forest</strong> and <strong>XGBoost</strong> excel at feature-rich classification tasks. They're particularly useful for predicting categorical outcomes like "buy/sell/hold" signals.</p>
+
+<table class="comparison-table">
+  <tr>
+    <th>Feature</th>
+    <th>LSTM</th>
+    <th>XGBoost</th>
+  </tr>
+  <tr>
+    <td>Best for</td>
+    <td>Time-series, price prediction</td>
+    <td>Classification, signal generation</td>
+  </tr>
+  <tr>
+    <td>Data requirement</td>
+    <td>Large sequences (1000+ data points)</td>
+    <td>Moderate (works with 500+ rows)</td>
+  </tr>
+  <tr>
+    <td>Training time</td>
+    <td>Slow (GPU recommended)</td>
+    <td>Fast (CPU is fine)</td>
+  </tr>
+  <tr>
+    <td>Interpretability</td>
+    <td>Black box</td>
+    <td>Feature importance available</td>
+  </tr>
+  <tr>
+    <td>Overfitting risk</td>
+    <td>High without dropout</td>
+    <td>Moderate with tuning</td>
+  </tr>
+</table>
+
+<h3>3. Transformer Models (The New Frontier)</h3>
+
+<p>The same architecture behind ChatGPT is being adapted for financial prediction. <strong>Temporal Fusion Transformers (TFT)</strong> combine the attention mechanism with time-series processing, allowing the model to:</p>
+
+<ul>
+  <li>Weigh different time steps differently (some days matter more than others)</li>
+  <li>Incorporate both static features (sector, market cap) and dynamic features (daily prices, volume)</li>
+  <li>Provide interpretable attention weights showing <em>which</em> past days influenced the prediction most</li>
+</ul>
+
+<h2>Feature Engineering: The Real Edge</h2>
+
+<p>The model is only as good as the features you feed it. Here are the most impactful features used in modern stock prediction:</p>
+
+<ol>
+  <li><strong>Technical Indicators:</strong> SMA(20), SMA(50), EMA(12), RSI(14), MACD, Bollinger Bands, ATR</li>
+  <li><strong>Volume Metrics:</strong> VWAP, On-Balance Volume (OBV), volume moving averages</li>
+  <li><strong>Sentiment Data:</strong> News sentiment scores from NLP models, social media buzz from Twitter/Reddit</li>
+  <li><strong>Macro Features:</strong> Interest rates, inflation data, sector indices, currency exchange rates</li>
+  <li><strong>Lag Features:</strong> Returns from 1-day, 5-day, 20-day, 60-day windows</li>
+</ol>
+
+<div class="callout">
+  <strong>Pro Tip:</strong> Feature engineering often contributes more to model performance than choosing a fancier algorithm. Spending 70% of your time on features and 30% on model tuning is a good rule of thumb.
+</div>
+
+<h2>Common Pitfalls to Avoid</h2>
+
+<p>Stock prediction with ML is riddled with traps that can give you false confidence:</p>
+
+<ul>
+  <li><strong>Look-ahead bias:</strong> Accidentally using future information during training (e.g., computing RSI using the full dataset instead of a rolling window).</li>
+  <li><strong>Overfitting to noise:</strong> Stock data is incredibly noisy. A model with 99% training accuracy and 52% test accuracy has memorized noise, not patterns.</li>
+  <li><strong>Survivorship bias:</strong> Only training on companies that still exist today. Companies that went bankrupt are missing from your dataset.</li>
+  <li><strong>Ignoring transaction costs:</strong> A model that predicts 55% correctly can still lose money after accounting for brokerage fees, slippage, and taxes.</li>
+  <li><strong>Non-stationarity:</strong> Market behavior changes over time. A model trained on 2019 data may fail completely in 2024 market conditions.</li>
+</ul>
+
+<h2>A Practical Workflow</h2>
+
+<p>If you're starting your own stock prediction project, here's a battle-tested workflow:</p>
+
+<div class="code-block">
+Step 1: Pick 5-10 liquid stocks (high volume, low spread)<br>
+Step 2: Collect 5+ years of daily OHLCV data (Yahoo Finance API)<br>
+Step 3: Engineer 15-20 technical features<br>
+Step 4: Split data chronologically (never random split for time-series!)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Training: 2019-2023 | Validation: 2024 | Test: 2025<br>
+Step 5: Train LSTM for price forecasting + XGBoost for signals<br>
+Step 6: Backtest with realistic assumptions (0.1% transaction cost)<br>
+Step 7: Paper trade for 30 days before risking real capital
+</div>
+
+<h2>The Bottom Line</h2>
+
+<p>Machine learning won't give you a crystal ball for the stock market. Markets are influenced by unpredictable events — geopolitics, natural disasters, regulatory changes — that no model can foresee. But ML <em>can</em> give you a <strong>statistical edge</strong>.</p>
+
+<p>The sweet spot is combining ML predictions with <strong>risk management discipline</strong>: position sizing, stop losses, and portfolio diversification. The model tells you the probability; your risk framework tells you how much to bet.</p>
+
+<p>As computational power grows cheaper and alternative data sources (satellite imagery, web scraping, IoT sensors) become more accessible, the gap between ML-powered traders and traditional analysts will only widen.</p>
+
+<div class="blog-tags">
+  <span class="blog-tag">Machine Learning</span>
+  <span class="blog-tag">Stock Market</span>
+  <span class="blog-tag">LSTM</span>
+  <span class="blog-tag">Python</span>
+  <span class="blog-tag">Finance</span>
+  <span class="blog-tag">Prediction</span>
+  <span class="blog-tag">XGBoost</span>
+</div>
+
+</article>
+
+<div class="blog-footer">
+  Written by Krishna Singhal &middot; Data Science &amp; Finance &middot; 2026
+</div>
+
+</body>
+</html>
